@@ -1,0 +1,1754 @@
+/* 1. Reset the global layout to stop double scrollbars */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+html, body, #root {
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  overflow: hidden; /* Removes the primary browser sliding bar */
+}
+
+/* 2. Fix the Main Container */
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: #ffffff;
+}
+
+/* 3. Ensure the Dashboard scrolls independently of the Sidebar */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden; /* Keeps the header fixed at the top */
+}
+
+/* 4. The area where your tasks are "fetched" */
+.content-container {
+  flex: 1;
+  padding: 24px;
+  background-color: #f8fafc;
+  overflow-x: auto; /* Allows horizontal sliding if columns are wide */
+  overflow-y: auto; /* Allows vertical sliding for many tasks */
+}
+
+/* 5. Column & Card Display Fix */
+.board-view {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.column {
+  min-width: 320px; /* Ensures cards don't look squeezed */
+  max-width: 350px;
+  background: #f1f5f9;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%; /* Keeps columns from growing off-screen */
+}
+
+/* Hide the grey scrollbar track for a cleaner look */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+/* Base Layout */
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden; /* Removes the double sliding bars */
+}
+
+/* Tablet & Mobile Styles */
+@media (max-width: 1024px) {
+  .app {
+    flex-direction: column; /* Stacks sidebar above content */
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    padding: 10px 20px;
+    border-right: none;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .main {
+    height: calc(100vh - 80px); /* Adjust height based on sidebar height */
+  }
+}
+.board-view {
+  display: flex;
+  gap: 20px;
+  padding: 10px;
+  height: 100%;
+}
+
+@media (max-width: 768px) {
+  .board-view {
+    flex-direction: column; /* Columns stack vertically */
+    overflow-y: auto;
+  }
+
+  .column {
+    width: 100% !important; /* Force columns to take full screen width */
+    min-width: unset;
+    max-width: 100%;
+  }
+  
+  .header-top {
+    flex-direction: column; /* Stacks "Dashboard" title and "Invite" buttons */
+    align-items: flex-start;
+    gap: 15px;
+  }
+}
+.view-selector-tabs {
+  display: flex;
+  justify-content: space-between;
+  overflow-x: auto; /* Allows swiping through tabs on mobile */
+  white-space: nowrap;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* Hide scrollbar for the tab row for a cleaner look */
+.view-selector-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+/* --- ORIGINAL APP STYLES --- */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+.app { display: flex; height: 100vh; background: #fff; }
+
+/* SIDEBAR */
+.sidebar { width: 250px; border-right: 1px solid #f0f0f2; padding: 24px 16px; display: flex; flex-direction: column; background: #fdfdfd; }
+.profile-card { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; padding: 8px; border-radius: 12px; border: 1px solid #f0f0f2; background: #fff; }
+.profile-left { display: flex; align-items: center; gap: 10px; }
+.profile-left img { width: 36px; height: 36px; border-radius: 50%; }
+.profile-info h4 { font-size: 14px; font-weight: 600; color: #111; }
+.profile-info small { font-size: 11px; color: #888; }
+
+.menu-section { margin-bottom: 24px; }
+.menu-section h5 { font-size: 11px; text-transform: uppercase; color: #999; margin-bottom: 12px; padding-left: 8px; display: flex; justify-content: space-between; }
+.menu-section p {  display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; color: #444444; }
+.menu-section p.active { background: #d6dde9; color: #111; font-weight: 600; }
+
+
+/* MAIN AREA */
+.main { flex: 1; padding: 0 40px; display: flex; flex-direction: column; }
+.top-row { display: flex; justify-content: space-between; align-items: center; height: 64px; border-bottom: 1px solid #f0f0f2; }
+.search-box { background: #f4f4f6; padding: 6px 12px; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
+.search-box input { border: none; background: transparent; outline: none; width: 150px; font-size: 13px; }
+.search-cmd { font-size: 10px; color: #aaa; border: 1px solid #ddd; padding: 1px 4px; border-radius: 4px; background: #fff; }
+
+.header-top { display: flex; justify-content: space-between; align-items: flex-end; margin: 32px 0 24px; }
+.subtitle { color: #888; font-size: 14px; margin-top: 4px; }
+.right-header { display: flex; align-items: center; gap: 12px; }
+.avatars { display: flex; margin-right: 8px; }
+.avatars img { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; margin-left: -8px; }
+.avatar-more { width: 28px; height: 28px; background: #f0f0f0; border-radius: 50%; font-size: 10px; display: flex; align-items: center; justify-content: center; margin-left: -8px; border: 2px solid #fff; }
+
+.invite-btn { background: #6366f1; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.share-btn { background: #fff; border: 1px solid #e0e0e0; padding: 8px 16px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-weight: 500; }
+
+.tabs-row { display: flex; justify-content: space-between; border-bottom: 1px solid #f0f0f2; margin-bottom: 0; }
+.tabs { display: flex; gap: 28px; }
+.tabs span { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #888; padding-bottom: 12px; cursor: pointer; }
+.active-tab { color: #6366f1 !important; border-bottom: 2px solid #6366f1; font-weight: 600; }
+.filters { display: flex; gap: 16px; font-size: 14px; color: #888; align-items: center; padding-bottom: 12px; }
+
+
+
+/* CARD STYLES */
+.card { background: #fff; border-radius: 12px; padding: 16px; border: 1px solid #f0f0f2; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+.card-header-top { display: flex; justify-content: space-between; margin-bottom: 12px; }
+.status-label { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
+.card-title { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #111; }
+.card-desc { font-size: 12px; color: #666; line-height: 1.4; margin-bottom: 16px; }
+.card-assignees { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #999; margin-bottom: 14px;justify-content: space-between; }
+.card-avatars img { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; margin-left: -6px;   }
+
+.card-mid { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid #fcfcfc; margin-bottom: 12px; }
+.card-date { font-size: 11px; color: #999; display: flex; align-items: center; gap: 4px; }
+.priority-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+
+.card-footer { display: flex; gap: 12px; font-size: 11px; color: #999; border-top: 1px solid #fcfcfc; padding-top: 12px; }
+.card-footer span { display: flex; align-items: center; gap: 4px; }
+
+.add-column-placeholder { width: 44px; height: 44px; border: 1px dashed #d1d5db; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #aaa; cursor: pointer; }
+
+
+/* Container for the search and icon buttons */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* The Search Bar */
+.search-box {
+  display: flex;
+  align-items: center;
+  background-color: #f4f4f5; /* Light grey background */
+  padding: 6px 12px;
+  border-radius: 10px;
+  gap: 8px;
+  border: 1px solid transparent;
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  color: #18181b;
+  width: 160px; /* Adjust based on your layout */
+}
+
+.search-box input::placeholder {
+  color: #a1a1aa;
+}
+
+/* The CMD+F Shortcut Badge */
+.search-cmd {
+  font-size: 8px;
+  font-weight: 600;
+  color: #71717a;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  padding: 2px 5px;
+  border-radius: 5px;
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+  user-select: none;
+}
+
+/* Icon Buttons (Help and Bell) */
+.header-actions button {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #71717a;
+  transition: all 0.2s ease;
+}
+
+.header-actions button:hover {
+  background-color: #f4f4f5;
+  color: #18181b;
+  border-color: #d4d4d8;
+}
+
+/* Specific styling for the Help icon wrapper if needed */
+.help-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Icon size consistency */
+.icon-btn, .help-btn svg {
+  stroke-width: 2px;
+}
+/* ================= BOARD & COLUMN LAYOUT ================= */
+
+/* The main container that holds the columns */
+.board-view {
+  flex: 1;
+  display: flex;
+  gap: 20px;            /* Spacing between the columns */
+  padding: 24px 40px;   /* Padding on the sides and top */
+  background: #f9fafb;  /* Light grey background for the board area */
+  margin: 0 -40px;      /* Pulls background to edges of the screen */
+  overflow-x: auto;     /* Allows horizontal scrolling if many columns */
+  align-items: flex-start;
+}
+
+/* Individual Column Styling */
+.column {
+  width: 320px;         /* Fixed width for consistency */
+  min-width: 320px;
+  background: #f3f4f6;  /* Slightly darker grey for the column "track" */
+  border-radius: 16px;  /* Rounded corners for the column */
+  padding: 16px;        /* Padding inside the column around the cards */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;            /* Spacing between cards in the column */
+}
+
+/* Header inside each column */
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px 12px 8px; /* Space below the header before cards start */
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.col-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+}
+
+/* The count bubble (e.g., the "4") */
+.count {
+  background: #246dff;
+  color: #000000;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+}
+
+/* Icons on the right of the column header */
+.col-actions {
+  display: flex;
+  gap: 8px;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+/* Empty placeholder for adding a new column */
+.add-column-placeholder {
+  min-width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 2px dashed #e5e7eb;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.add-column-placeholder:hover {
+  border-color: #6366f1;
+  color: #6366f1;
+  background: #fff;
+}
+/* Add this to your App.css */
+
+.empty-state {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f9fafb;
+  margin: 0 -40px;
+  color: #6b7280;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.breadcrumb span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Ensure notification dot is visible */
+.notification-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  background: #ef4444;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+
+/* Column Header Title Container */
+.col-title {
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Space between dot, text, and count */
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* The Column Dot Styling */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0; /* Prevents dot from squishing */
+}
+
+/* Specific Colors for Column Dots */
+.dot.todo {
+  background-color: #f59e0b; /* Amber/Orange */
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1); /* Optional: soft outer glow */
+}
+
+.dot.progress {
+  background-color: #3b82f6; /* Blue */
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.dot.done {
+  background-color: #ec4899; /* Pink/Purple */
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+}
+
+/* The Number Count Bubble */
+.count {
+  background: #e5e7eb;
+  color: #4b5563;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  margin-left: 4px;
+}
+/* 1. Ensure columns have height so you can drop even when they are empty */
+.column {
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 2. Prevent child elements from blocking the drag start */
+.card * {
+  pointer-events: none;
+}
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.4); display: flex; justify-content: flex-end; z-index: 1000;
+}
+.modal-content {
+  width: 500px; height: 100%; background: white; padding: 30px;
+  box-shadow: -5px 0 15px rgba(0,0,0,0.1); animation: slideIn 0.3s ease-out;
+}
+@keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.close-icon { cursor: pointer; font-size: 20px; color: #888; }
+.detail-row { display: flex; margin: 20px 0; align-items: center; }
+.detail-label { width: 140px; color: #888; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.detail-value { font-size: 14px; color: #333; }
+.project-desc { background: #f9fafb; padding: 15px; border-radius: 8px; margin-top: 20px; }
+.card {
+  pointer-events: auto;
+  cursor: grab;
+}
+/* Sidebar Panel Container */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.2); /* Dim the background slightly */
+  display: flex;
+  justify-content: flex-end; /* Align to the right */
+  z-index: 1000;
+  transition: opacity 0.3s ease;
+}
+
+/* The Drawer Body */
+.modal-content {
+  width: 450px; /* Adjust width as per your second image */
+  height: 100%;
+  background: white;
+  box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.3s ease-out; /* Slide in effect */
+  overflow-y: auto;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* Modal Header Styling */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modal-header-actions {
+  display: flex;
+  gap: 15px;
+  color: #666;
+  cursor: pointer;
+}
+
+/* Detail Row Layout */
+.detail-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.detail-label {
+  color: #71717a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-value {
+  color: #18181b;
+  
+  font-weight: 500;
+}
+/* Sidebar Drawer Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 2000;
+}
+
+/* Slide-in Panel */
+.modal-content {
+  width: 500px;
+  background: white;
+  height: 100%;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.modal-title { font-size: 28px; margin: 10px 0 25px 0; font-weight: 700; }
+
+/* Grid Details */
+.detail-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  margin-bottom: 18px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.detail-label { color: #71717a; display: flex; align-items: center; gap: 10px; }
+.detail-value { font-weight: 500; color: #18181b; }
+
+/* Description Box */
+.project-desc-box {
+  background: #f4f4f5;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 30px 0;
+}
+
+.project-desc-box h4 { margin-bottom: 8px; font-size: 15px; }
+.project-desc-box p { color: #52525b; font-size: 14px; line-height: 1.5; }
+
+/* Comments Section */
+.activity-tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid #e4e4e7;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #71717a;
+}
+
+.active-tab-line { color: #6366f1; border-bottom: 2px solid #6366f1; padding-bottom: 10px; font-weight: 600; }
+
+.comment-box-wrapper { display: flex; gap: 12px; margin-top: 20px; }
+.comment-avatar { border-radius: 50%; width: 32px; height: 32px; }
+
+textarea {
+  flex: 1;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  padding: 12px;
+  height: 80px;
+  resize: none;
+  font-family: inherit;
+}
+
+.post-comment-btn {
+  background: #6366f1;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  float: right;
+  margin-top: 15px;
+  cursor: pointer;
+  font-weight: 600;
+}
+/* Assignee Avatar Stack Styling */
+.assignee-stack {
+  display: flex;
+  align-items: center;
+  gap: 4px; /* Slight overlap or gap */
+}
+
+.assignee-stack img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid white;
+  object-fit: cover;
+}
+
+.add-assignee-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px dashed #cbd5e1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.2s;
+}
+
+.add-assignee-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+/* 1. Base style for all rows - added padding and relative positioning */
+.detail-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  font-size: 14px;
+  padding: 10px 30px; /* This padding matches your .modal-content padding */
+  margin-left: -30px;  /* Pulls row to the left edge */
+  margin-right: -30px; /* Pulls row to the right edge */
+  transition: background 0.2s ease;
+}
+
+/* 2. Specific class for the Priority highlight */
+.priority-highlight {
+  /* We use a slight background tint. 
+      In React, you will set the background dynamically */
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+/* 3. Re-adjust the labels so text doesn't touch the edge */
+.detail-label {
+  color: #71717a;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 30px; /* Restores internal alignment */
+}
+
+/* 4. Style the value text for the priority */
+.priority-value {
+  font-weight: 600;
+  /* color will be set dynamically via React inline styles */
+}
+/* --- DRAWER CONTAINER --- */
+.modal-content {
+  width: 500px;
+  height: 100%;
+  background: white;
+  /* Horizontal padding must be 0 for edge-to-edge highlights */
+  padding: 30px 0; 
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+  overflow-y: auto;
+}
+
+/* --- TITLE & HEADER (Manual padding needed now) --- */
+.modal-header, .modal-title, .project-desc-box, .activity-section {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+/* --- THE ROW SYSTEM --- */
+.detail-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  align-items: center;
+  /* This internal padding aligns the text with the header/title */
+  padding: 12px 30px; 
+  font-size: 14px;
+  width: 100%;
+}
+
+/* --- THE HIGHLIGHT FIX --- */
+.priority-highlight {
+  /* No negative margins needed anymore because parent padding is 0 */
+  margin: 4px 0;
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.detail-label {
+  color: #71717a;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail-value, .priority-value {
+  font-weight: 500;
+}
+
+/* --- TAGS & PILLS --- */
+.tags-container {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tag-pill {
+  background: #f4f4f5;
+  color: #71717a;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+/* --- STATUS PILL --- */
+.status-badge-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.status-badge-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+/* 1. The Container: Remove horizontal padding here */
+.modal-content {
+  width: 500px;
+  height: 100%;
+  background: white;
+  padding: 30px 0; /* Vertical 30px, Horizontal 0 */
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+/* 2. Manual Padding: Add padding back to elements that ARE NOT rows */
+.modal-header, 
+.modal-title, 
+.project-desc-box, 
+.activity-section {
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+/* 3. The Rows: Internal padding aligns text with the title above */
+.detail-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  align-items: center;
+  padding: 12px 30px; /* This allows the background to hit the edges */
+  font-size: 14px;
+  width: 100%;
+}
+
+/* 4. Priority Styling */
+.priority-highlight {
+  margin: 4px 0;
+  width: 100%; /* Force it to fill the 500px width */
+}
+
+.priority-value {
+  font-weight: 600;
+}
+
+/* 5. Status Dot Fix */
+.status-badge-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* 6. Clean up Title */
+.modal-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 10px 0 20px 0;
+  color: #111;
+}
+/* Standard row styling - no highlights */
+.detail-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  padding: 10px 0; /* Vertical spacing only */
+  font-size: 14px;
+}
+
+.detail-label {
+  color: #71717a;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail-value, .priority-value {
+  font-weight: 500;
+  color: #18181b;
+}
+
+/* Delete the .priority-highlight block entirely from your CSS file */
+/* Ensure the standard row has no background */
+.detail-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  padding: 10px 30px; /* Standard padding matching your modal content */
+  font-size: 14px;
+  background: transparent; /* Explicitly remove any background */
+}
+
+/* Delete or comment out the .priority-highlight class entirely */
+/* .priority-highlight { ... remove this ... } */
+/* MODAL CONTAINER */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 2000;
+}
+
+.modal-content {
+  width: 500px;
+  background: white;
+  height: 100%;
+  padding: 30px; /* Standard internal padding */
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+  animation: slideInRight 0.3s ease-out;
+  overflow-y: auto;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* TYPOGRAPHY */
+.modal-title { 
+  font-size: 24px; 
+  margin: 10px 0 25px 0; 
+  font-weight: 700; 
+  color: #111;
+}
+
+/* CLEAN ROW SYSTEM (No highlights) */
+.detail-row {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  margin-bottom: 16px;
+  align-items: center;
+  font-size: 14px;
+  background: transparent; /* Ensures no priority highlight */
+}
+
+.detail-label { 
+  color: #71717a; 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+}
+
+.detail-value, .priority-value { 
+  font-weight: 500; 
+  color: #18181b; 
+}
+
+/* ELEMENTS */
+.status-badge-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.project-desc-box {
+  background: #f4f4f5;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 30px 0;
+}
+
+.tags-container {
+  display: flex;
+  gap: 6px;
+}
+
+.tag-pill {
+  background: #f4f4f5;
+  color: #71717a;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+/* --- COMMENT SECTION LAYOUT --- */
+.comment-section {
+  margin-top: 24px;
+}
+
+.comment-header {
+  font-size: 14px;
+  font-weight: 600;
+  color: #18181b;
+  margin-bottom: 16px;
+}
+
+.comment-input-wrapper {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.comment-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.input-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* --- TEXTAREA STYLING --- */
+.comment-textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid #e4e4e7; /* Light grey border like image */
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.comment-textarea:focus {
+  border-color: #6366f1; /* Purple focus color */
+}
+
+.comment-textarea::placeholder {
+  color: #a1a1aa;
+}
+
+/* --- POST BUTTON --- */
+.comment-actions {
+  display: flex;
+  justify-content: flex-end; /* Aligns button to the right */
+}
+
+.post-comment-btn {
+  background: #6366f1;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.post-comment-btn:hover {
+  background: #4f46e5;
+}
+/* Sidebar Layout Fix */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* This pushes sidebar-bottom to the end */
+  height: 100vh;
+}
+
+.sidebar-bottom {
+  border-top: 1px solid #1e293b;
+  padding-top: 15px;
+  margin-top: auto;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  cursor: pointer;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.sidebar-item:hover {
+  color: #fff;
+}
+
+/* View Selector Tabs */
+.view-selector-tabs {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 30px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+.tabs-left {
+  display: flex;
+  gap: 25px;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 0;
+  font-size: 14px;
+  color: #64748b;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+  color: #4f46e5;
+  border-bottom: 2px solid #4f46e5;
+  font-weight: 600;
+}
+
+.tabs-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #64748b;
+  font-size: 14px;
+}/* Sidebar Header Styling */
+.menu-section h5 {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 20px 0 10px 10px;
+  letter-spacing: 0.05em;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.sidebar-item:hover {
+  background: #1e293b;
+  color: #fff;
+  border-radius: 6px;
+}
+
+/* Horizontal View Switcher */
+.view-selector-tabs {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 30px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+.tabs-left {
+  display: flex;
+  gap: 25px;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 0;
+  font-size: 14px;
+  color: #64748b;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+  color: #4f46e5;
+  border-bottom: 2px solid #4f46e5;
+  font-weight: 600;
+}
+
+.tabs-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #64748b;
+  font-size: 14px;
+  cursor: pointer;
+}
+/* Sidebar Header Style */
+.menu-section h5 {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 25px 0 10px 10px;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  font-size: 14px;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+/* List/Table View Styling */
+.list-view-table {
+  padding: 20px 30px;
+  background: #fff;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th {
+  text-align: left;
+  padding: 12px;
+  color: #64748b;
+  font-size: 13px;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.data-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.table-avatars img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid white;
+  margin-left: -8px;
+}
+.table-avatars img:first-child { margin-left: 0; }
+/* ============================================================
+    TASK DETAILS MODAL & METADATA GRID 
+    (Add this at the end of your file)
+    ============================================================ */
+
+/* 1. Modal Overlay & Content */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: flex-end; /* Drawer effect */
+  z-index: 2000;
+}
+
+.modal-content {
+  width: 500px;
+  background: white;
+  height: 100%;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+  animation: slideInRight 0.3s ease-out;
+  overflow-y: auto;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* 2. Metadata Grid Layout */
+.detail-metadata-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+}
+
+.meta-label {
+  width: 140px; /* Fixed width aligns the values to the right of labels */
+  color: #6b7280;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta-value {
+  font-size: 14px;
+  color: #111827;
+}
+
+/* 3. Status and Priority Pills inside Modal */
+.status-pill, .priority-pill {
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* 4. User Card in Assigned Tab */
+.user-assignee-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f9fafb;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.user-avatar-large {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #6366f1;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.user-email {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* 5. Clickable Rows for Table View */
+.clickable-row {
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.clickable-row:hover {
+  background-color: #f8fafc;
+}
+/* Sidebar Modal Positioning */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 550px;
+  background: white;
+  height: 100%;
+  padding: 30px;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+  overflow-y: auto;
+}
+
+/* Metadata Grid Styling */
+.detail-metadata-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 30px 0;
+}
+
+.meta-row {
+  display: flex;
+  align-items: center;
+}
+
+.meta-label {
+  width: 140px;
+  color: #6b7280;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta-value {
+  color: #111827;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Description Box */
+.description-box {
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 10px;
+  color: #374151;
+  font-size: 14px;
+}
+
+/* Tabs */
+.modal-tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid #e5e7eb;
+  margin-top: 30px;
+  padding-bottom: 10px;
+}
+
+.m-tab {
+  color: #6b7280;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.m-tab.active {
+  color: #6366f1;
+  font-weight: 600;
+  border-bottom: 2px solid #6366f1;
+  padding-bottom: 8px;
+}
+
+/* Assigned Cards */
+.assignee-card-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: #f9fafb;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+.avatar-circle {
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 600;
+}
+
+.avatar-circle.small { width: 24px; height: 24px; font-size: 10px; }
+.avatar-circle.large { width: 44px; height: 44px; font-size: 14px; }
+
+.assignee-name { font-weight: 600; margin: 0; color: #111827; }
+.assignee-email { font-size: 12px; color: #6b7280; margin: 0; }
+.email-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #F8FAFC; /* Light grey/white card background */
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #F1F5F9;
+}
+
+.profile-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-email-main {
+  margin: 0;
+  font-weight: 600;
+  color: #1E293B;
+  font-size: 14px;
+}
+
+.profile-email-sub {
+  margin: 0;
+  font-size: 12px;
+  color: #64748B;
+}
+
+/* Red Priority Bar */
+.meta-row[style*="backgroundColor: rgb(255, 241, 242)"] {
+  border-left: 4px solid #E11D48; /* Optional: adds a nice left accent */
+}
+/* This container holds the X and the icon group */
+.modal-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* This pushes items to opposite ends */
+  padding: 16px 20px;
+  width: 100%;
+}
+
+/* This container holds the specific action icons */
+.top-actions {
+  display: flex;
+  gap: 16px; /* Space between the icons themselves */
+  color: #64748B; /* Professional slate gray color */
+  align-items: center;
+}
+
+.top-actions svg {
+  cursor: pointer;
+  font-size: 18px;
+  transition: color 0.2s;
+}
+
+.top-actions svg:hover {
+  color: #1E293B; /* Darker color on hover */
+}
+
+/* --- ROOT & LOGO STYLES --- */
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+/* Update these specific sections in your CSS */
+
+.app {
+  display: flex;
+  height: 100vh;
+  overflow: hidden; /* Prevents the whole page from scrolling */
+  background: #fff;
+}
+
+.sidebar {
+  width: 260px; /* Slightly wider to match design */
+  flex-shrink: 0; /* Prevents sidebar from squishing */
+  border-right: 1px solid #f0f0f2;
+  display: flex;
+  flex-direction: column;
+  background: #fdfdfd;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto; /* Allow main content to scroll vertically */
+  padding: 0; /* Remove horizontal padding here; move it to children */
+}
+.top-row, 
+.header-top, 
+.tabs-row {
+  padding-left: 40px;
+  padding-right: 40px;
+}
+.board-view {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  padding: 24px 40px;
+  background: #f9fafb;
+  margin: 0; /* Remove the negative margin */
+  overflow-x: auto; /* Horizontal scroll for columns */
+  align-items: flex-start;
+}
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Consistent gap between avatar and text */
+  margin-bottom: 32px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #f0f0f2;
+  background: #fff;
+}
+/* Update your Login/Signup container class */
+.auth-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center; /* Centers horizontally */
+  align-items: center;     /* Centers vertically */
+  background-color: #f4f7fe; /* Matches your dashboard bg */
+  z-index: 9999;           /* Ensures it sits on top of everything */
+}
+
+/* Ensure the card itself has a defined max-width */
+.auth-card {
+  display: flex;
+  width: 800px;
+  height: 500px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+/* Responsive Layout */
+@media (max-width: 1024px) {
+  .app {
+    flex-direction: column; /* Stacks sidebar on top of content */
+  }
+  
+  .sidebar {
+    width: 100%;
+    height: auto;
+    padding: 10px;
+  }
+
+  .board-view {
+    display: flex;
+    flex-direction: column; /* Columns stack vertically on smaller tablets/phones */
+    gap: 20px;
+  }
+
+  .column {
+    width: 100% !important; /* Forces columns to take full width */
+  }
+}
+
+@media (max-width: 768px) {
+  .top-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .view-selector-tabs {
+    overflow-x: auto; /* Allows horizontal scrolling for tabs on mobile */
+    white-space: nowrap;
+  }
+}
+/* Ensure the main app container takes full height */
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden; /* Prevents double scrollbars */
+}
+
+/* Make the board view scrollable horizontally if columns are too wide */
+.content-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background-color: #f8fafc;
+}
+
+.board-view {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  min-width: min-content; /* Ensures columns don't shrink too much */
+}
+
+/* Column width fix */
+.column {
+  background-color: #f1f5f9;
+  border-radius: 12px;
+  min-width: 300px; /* Gives each column a solid base width */
+  max-width: 350px;
+  padding: 15px;
+}
+/* Hide scrollbar for Chrome, Safari and Opera */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+html, body {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+  overflow: hidden;          /* Prevents the double-bar look */
+}.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden; /* Fixes the horizontal sliding bar at the bottom */
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto; /* Allows only the main content area to scroll, not the whole page */
+  background-color: #f8fafc;
+}
+
+.content-container {
+  flex: 1;
+  padding: 20px;
+  overflow-x: auto; /* Only allows sliding inside the board area if tasks are too wide */
+}
+/* Add to the top of your App.css */
+body {
+  margin: 0;
+  overflow: hidden; /* Removes global scrollbars */
+}
+
+/* Hide scrollbars but allow scrolling with mouse wheel */
+::-webkit-scrollbar {
+  display: none;
+}
+.view-selector-tabs {
+  display: flex;
+  justify-content: space-between;
+  overflow-x: auto; /* Allows swiping through tabs on mobile */
+  white-space: nowrap;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* Hide scrollbar for the tab row for a cleaner look */
+.view-selector-tabs::-webkit-scrollbar {
+  display: none;
+}
